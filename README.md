@@ -1,6 +1,6 @@
 # CupCake Factory
 
-[![CupCake Factory](https://cupid.hackclub.com/api/games/j0n3nnw5rp/thumbnail.png?v=f2488d8f98d9)](https://cupid.hackclub.com/play/j0n3nnw5rp)
+[![CupCake Factory](https://cupid.hackclub.com/api/games/j0n3nnw5rp/thumbnail.png?v=eefb6de61ba8)](https://cupid.hackclub.com/play/j0n3nnw5rp)
 
 CupCake Factory Ice the cupcakes and throw away the rubish
 
