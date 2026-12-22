@@ -6,7 +6,7 @@ conveyorItems = {}
 
 Itemlist = {}
 
-
+BoxedCupCakes = 0
 
 local function spawnRandom()
 
@@ -70,6 +70,8 @@ Itemlist = {
 }
 
 
+ pusher = love.graphics.newImage("sprites/pusher.png")
+pusher:setFilter("nearest", "nearest")
 
 
 local convayor = { image = love.graphics.newImage("sprites/convayor.png"), quads = {}, fps = 2, time = 0 }
@@ -97,9 +99,13 @@ love.graphics.draw(iceingMachineUse, 100, 100, 0, 4, 4) -- x, y, rotation, scale
 
  bin = love.graphics.newImage("sprites/bin.png")
 bin:setFilter("nearest", "nearest")
+
+pusherUse = love.graphics.newImage("sprites/pusherUse.png")
+pusherUse:setFilter("nearest", "nearest")
+
+
 spawnRandom()
 
-  -- Runs once when the game starts.
   x, y = 400, 300
 end
 local spawnInterval = 1.2
@@ -116,22 +122,47 @@ end
 local function conveyorLoop(dt)
   for index = #conveyorItems, 1, -1 do
     local item = conveyorItems[index]
+        item.fallSpeed = 150
 
 
-    item.x = item.x - (conveyorSpeed * dt)
 
 
- if item.hasIcing then
-      local landingY = item.y - 10  if item.hasIcing then
+  if item.pushed then
+          item.x = item.x - (70 * dt)
+
+     item.fallSpeed = item.fallSpeed + (900 * dt)
+      item.y = item.y + (item.fallSpeed * dt)
+
+if item.y > 420 then
+        table.remove(conveyorItems, index)
+      if item.value == "cupcake" then
+        print("looser")
+        break
+      end
+
+      end
+
+
+    else
+          item.x = item.x - (conveyorSpeed * dt)
+
+
+if item.hasIcing then
       local landingY = item.y - 10
+
  if item.icingY < landingY then
            item.icingY = item.icingY + (400 * dt)
             if item.icingY > landingY then
           item.icingY = landingY
+
+             if item.value == "rubbish" then
+        print("")
+        break
+      end
             end
 
         end
-    end
+
     end
 
   if item.x + (item.image:getWidth() * 2 ) < 0 then
@@ -139,7 +170,7 @@ local function conveyorLoop(dt)
         end
     end
 end
-
+end
 
 
 
@@ -158,6 +189,9 @@ convayor.time = convayor.time + dt
     spawnTimer = spawnTimer - spawnInterval
   end
 
+
+
+
   conveyorLoop(dt)
 
 end
@@ -171,6 +205,13 @@ function love.draw()
 --bottom
 love.graphics.setColor(0.8, 0.8, 0.7)
 love.graphics.rectangle("fill", 0, 400, 800, 200)
+
+-- pusher
+love.graphics.draw(pusher, 140, 80, 0, 4, 4) -- x, y, rotation, scale x, scale y
+
+
+
+
 
   --convayor
 --[[love.graphics.draw(convayor, 0, 370, 0, 2, 2)
@@ -191,6 +232,16 @@ love.graphics.draw(convayor.image, convayor.quads[frame],520, 370, 0, 2, 2)
   love.graphics.setColor(1, 1, 1)
   love.graphics.print("", 10, 10)
 
+
+--pusher
+
+  if love.keyboard.isDown("down") then
+love.graphics.draw(pusherUse, 135, 80, 0, 4, 4)
+else
+
+  end
+
+
 --conveyor items
  for _, item in ipairs(conveyorItems) do
     item.image:setFilter("nearest", "nearest")
@@ -202,9 +253,11 @@ for _, item in ipairs(conveyorItems) do
   item.image:setFilter("nearest", "nearest")
   love.graphics.draw(item.image, item.x, item.y, 0, 2, 2)
   if item.hasIcing then
-    love.graphics.draw(iceing, item.x, item.icingY - 30, 0, 2, 2)
+    love.graphics.draw(iceing, item.x, item.icingY - 35, 0, 2, 2)
   end
 end
+
+
 
 
   --iceingmachine
@@ -218,6 +271,19 @@ end
 end
 
 function love.keypressed(key)
+
+if key == "down" then
+    for _, item in ipairs(conveyorItems) do
+      if not item.pushed and item.x >= 250 and item.x <= 390 then
+           item.pushed = true
+        item.fallSpeed = 150
+        break
+      end
+    end
+  end
+
+
+
 
   if key == "space" then
 
