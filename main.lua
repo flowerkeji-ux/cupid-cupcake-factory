@@ -6,6 +6,8 @@ BoxedCupCakes = 0
 cupCakeGoal = 20
 spawnInterval = 1.2
 spawnTimer = 0
+IBPressed = false
+BBPressed = false
 
 local function spawnRandom()
 pick = Itemlist[love.math.random(#Itemlist)]
@@ -61,7 +63,38 @@ Itemlist = {
 pusher = love.graphics.newImage("sprites/pusher.png")
 pusher:setFilter("nearest", "nearest")
 
-local convayor = { image = love.graphics.newImage("sprites/convayor.png"), quads = {}, fps = 2, time = 0 }
+binButton = love.graphics.newImage("sprites/binButton.png")
+binButton:setFilter("nearest", "nearest")
+
+iceButton = love.graphics.newImage("sprites/iceButton.png")
+iceButton:setFilter("nearest", "nearest")
+
+iceButtonUse = love.graphics.newImage("sprites/iceButtonUse.png")
+iceButtonUse:setFilter("nearest", "nearest")
+
+binButtonUse = love.graphics.newImage("sprites/binButtonUse.png")
+binButtonUse:setFilter("nearest", "nearest")
+
+IBA = {
+   width = iceButton:getWidth() * 4,
+    height = iceButton:getHeight() * 4,
+    x =  170,
+    y = 30,
+    clicked = false
+
+}
+
+BBA = {
+   width = binButton:getWidth() * 4,
+    height = binButton:getHeight() * 4,
+    x =  490,
+    y = 30,
+    clicked = false
+
+
+}
+
+convayor = { image = love.graphics.newImage("sprites/convayor.png"), quads = {}, fps = 2, time = 0 }
 convayor.image:setFilter("nearest", "nearest")
 
 for i = 0, 1 do
@@ -189,10 +222,24 @@ local frame = math.floor(convayor.time * convayor.fps) % #convayor.quads + 1
 love.graphics.draw(convayor.image, convayor.quads[frame],520, 370, 0, 2, 2)
 --bin
 love.graphics.draw(bin, 145, 250, 0, 4, 4)
+--button for pushing
+love.graphics.draw(binButton, 490, 30, 0, 4, 4)
+--button for icing
+if IBPressed == true then
+    love.graphics.draw(iceButtonUse, 170, 30, 0, 4, 4)
+else
+    love.graphics.draw(iceButton, 170, 30, 0, 4, 4)
+end
+  if BBPressed == true then
+    love.graphics.draw(binButtonUse, 490, 30, 0, 4, 4)
+else
+    love.graphics.draw(binButton, 490, 30, 0, 4, 4)
+end
 --pusher
-if love.keyboard.isDown("down") then
+if love.keyboard.isDown("down") or BBPressed == true then
     love.graphics.draw(pusherUse, 135, 80, 0, 4, 4)
   else
+
 end
 --conveyor items
 for _, item in ipairs(conveyorItems) do
@@ -208,7 +255,7 @@ for _, item in ipairs(conveyorItems) do
   end
 end
 --icingmachine
-if love.keyboard.isDown("space") then
+if love.keyboard.isDown("space") or IBPressed == true then
   love.graphics.draw(iceingMachineUse, 250, 0, 0, 4, 4)
 else
   love.graphics.draw(iceingMachine, 250, 0, 0, 4, 4)
@@ -254,7 +301,7 @@ function love.keypressed(key)
 
 if key == "down" then
     for _, item in ipairs(conveyorItems) do
-      if not item.pushed and item.x >= 250 and item.x <= 390 then
+      if not item.pushed and item.x >= 230 and item.x <= 390 then
            item.pushed = true
         item.fallSpeed = 150
         break
@@ -274,24 +321,55 @@ if key == "r" then
 
   if key == "space" then
     for _, item in ipairs(conveyorItems) do
-        if not item.hasIcing and item.x >= 230 and item.x <= 370 then
+        if not item.hasIcing and item.x >= 230 and item.x <= 390 then
         item.hasIcing = true
         item.icingY = 200
         break
       end
     end
    end
+  end
 
+function love.mousepressed(x, y, button)
+    if button == 1 then
+       if x >= IBA.x and x <= IBA.x + IBA.width and
+           y >= IBA.y and y <= IBA.y + IBA.height then
+            IBPressed = true
 
-  if key == "a" then
-    gameState = "win"
+            for _, item in ipairs(conveyorItems) do
+                if not item.hasIcing and item.x >= 230 and item.x <= 400 then
+                    item.hasIcing = true
+                    item.icingY = 200
+
+                    break
+                end
+            end
+        end
   end
 
 
-  if key == "escape" then
-    love.event.quit()
-  end
+   if x >= BBA.x and x <= BBA.x + BBA.width and
+           y >= BBA.y and y <= BBA.y + BBA.height then
+            for _, item in ipairs(conveyorItems) do
+             BBPressed = true
 
-  end
+                if not item.pushed and item.x >= 230 and item.x <= 390 then
+                    item.pushed = true
+                    item.fallSpeed = 150
+                    break
+                end
+            end
+        end
+
+function love.mousereleased(x, y, button)
+    if button == 1 then
+       IBPressed = false
+         BBPressed = false
+    end
+end
+
+end
+
+
 --[[ I made  a few spelling  mistakes but i think it'd be a hassle to fix
 and i dont think the mistakes are too confuseing]]

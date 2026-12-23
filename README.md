@@ -1,8 +1,14 @@
 # CupCake Factory
 
-[![CupCake Factory](https://cupid.hackclub.com/api/games/j0n3nnw5rp/thumbnail.png?v=eefb6de61ba8)](https://cupid.hackclub.com/play/j0n3nnw5rp)
+[![CupCake Factory](https://cupid.hackclub.com/api/games/j0n3nnw5rp/thumbnail.png?v=e359f03270b7)](https://cupid.hackclub.com/play/j0n3nnw5rp)
 
-CupCake Factory Ice the cupcakes and throw away the rubish
+CupCake Factory Ice the cupcakes and throw away the rubbish.
+
+SPACE BAR to ice the cupcakes
+DOWNWARDS ARROW to throw away the rubbish
+or press the Green and Red Buttons
+
+Get 20 CupCakes ready and you win. Throw away the cakes, Forget to ice the cakes, Ice the rubbish or Forget to throw away the rubbish and you lose.
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/j0n3nnw5rp)**
 
